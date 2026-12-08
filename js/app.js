@@ -188,6 +188,7 @@ function openKluis() {
 /* ---------- stappen ---------- */
 let stap = 1;
 const volgende = $('#volgende'), terug = $('#terug');
+const PIJL = '<svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 function toonStap(n) {
   stap = n;
@@ -195,7 +196,7 @@ function toonStap(n) {
   $('#voortgang-tekst').textContent = 'Stap ' + n + ' van ' + STAPPEN;
   $('#voortgang-vul').style.width = (n / STAPPEN * 100) + '%';
   terug.hidden = n === 1;
-  volgende.textContent = n === STAPPEN ? 'Stuur mijn 3D-ontwerp' : 'Volgende';
+  volgende.innerHTML = (n === STAPPEN ? 'Stuur mijn 3D-ontwerp' : 'Volgende') + PIJL;
   $('#intro').hidden = n === STAPPEN || (n > 1 && window.matchMedia('(max-width:860px)').matches);
   toonKluis(n === STAPPEN);
   meld('ontwerp_stap', { stap: n });
@@ -203,6 +204,12 @@ function toonStap(n) {
 }
 
 volgende.addEventListener('click', () => { if (stap < STAPPEN) toonStap(stap + 1); else verstuur(); });
+// pijltjestoetsen bladeren door de keuzestappen, niet als iemand in een veld of op de schuif zit
+document.addEventListener('keydown', e => {
+  if ((e.target instanceof Element && e.target.closest('input, textarea, select')) || !$('#bedankt').hidden) return;
+  if (e.key === 'ArrowRight' && stap < STAPPEN) { e.preventDefault(); toonStap(stap + 1); }
+  if (e.key === 'ArrowLeft' && stap > 1) { e.preventDefault(); toonStap(stap - 1); }
+});
 terug.addEventListener('click', () => { if (stap > 1) toonStap(stap - 1); });
 
 // breedte
@@ -216,7 +223,7 @@ function toonBreedte() {
 breedte.addEventListener('input', () => { toonBreedte(); bouwStraks(); });
 breedte.addEventListener('change', () => meld('ontwerp_breedte', { breedte_cm: keuze.breedte }));
 
-// kleurtegels: kiezen, 3D bijwerken en na een tel door naar de volgende stap
+// kleurtegels: kiezen en 3D bijwerken; verder gaat de bezoeker zelf met de pijl
 document.querySelectorAll('.tegels').forEach(groep => {
   groep.addEventListener('click', e => {
     const t = e.target.closest('.tegel');
@@ -224,8 +231,6 @@ document.querySelectorAll('.tegels').forEach(groep => {
     groep.querySelectorAll('.tegel').forEach(x => x.classList.toggle('gekozen', x === t));
     keuze[groep.dataset.veld] = t.dataset.waarde;
     bouw(false);
-    const hier = stap;
-    setTimeout(() => { if (stap === hier && stap < STAPPEN) toonStap(stap + 1); }, 450);
   });
 });
 
@@ -287,7 +292,7 @@ async function verstuur() {
     }
   } catch (e) {
     volgende.disabled = false;
-    volgende.textContent = 'Stuur mijn 3D-ontwerp';
+    volgende.innerHTML = 'Stuur mijn 3D-ontwerp' + PIJL;
     fout.textContent = 'Het versturen lukte niet. Probeer het over een minuut nog eens.';
     meld('ontwerp_fout', { fout: String(e && e.message) });
     return;

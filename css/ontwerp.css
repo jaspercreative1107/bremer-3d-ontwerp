@@ -69,6 +69,9 @@ legend { font-size:21px; font-weight:700; line-height:1.25; margin-bottom:16px; 
 
 .knoppen { display:flex; gap:10px; margin-top:22px; }
 .knop { flex:1; padding:16px 20px; border:0; border-radius:12px; background:var(--rood); color:#fff; font-weight:700; font-size:17px; cursor:pointer; transition:background .15s, transform .1s; }
+.knop { display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+.knop .pijl { width:20px; height:20px; flex:none; transition:transform .2s cubic-bezier(.34,1.56,.64,1); }
+.knop:hover .pijl { transform:translateX(4px); }
 .knop:hover { background:var(--rood-donker); }
 .knop:active { transform:scale(.99); }
 .knop[disabled] { opacity:.6; cursor:wait; }
