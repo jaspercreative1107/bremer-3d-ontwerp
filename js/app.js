@@ -2,7 +2,7 @@
    Funnel "Ontwerp je dakkapel in 3D": vier keuzes, dan de gegevens, dan bedankt.
    Het 3D-model komt uit js/model.js (overgenomen uit de offertemodule).
    ========================================================================== */
-import { THREE, OrbitControls, bouwScene, ruimOp, maakRenderer, standen, lucht, HOEK_BUITEN } from './model.js';
+import { THREE, OrbitControls, bouwScene, ruimOp, maakRenderer, standen, lucht, binnenModus, HOEK_BUITEN, HOEK_BINNEN } from './model.js';
 
 const CFG = window.BremerOntwerp || {};
 const $ = s => document.querySelector(s);
@@ -140,6 +140,51 @@ function foto() {
   return url;
 }
 
+/* ---------- de kluis: vier aanzichten op slot ---------- */
+const SLOT = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path class="beugel" d="M10.5 14v-3.5a5.5 5.5 0 0 1 11 0V14"/><rect x="7" y="14" width="18" height="13" rx="3.2" fill="currentColor" stroke="none"/></svg>';
+
+function aanzichten() {
+  if (!renderer || !sc) return [];
+  const B = 720, H = 480, cam = new THREE.PerspectiveCamera(HOEK_BUITEN, B / H, 0.05, 200);
+  const st = standen(sc.m), bst = beeldStanden(sc.m), w = doek.clientWidth, h = doek.clientHeight;
+  const lijst = [
+    { naam: 'Schuin van voren', pos: bst.rondom, doel: bst.midden },
+    { naam: 'Vooraanzicht', pos: st.voor, doel: st.midden },
+    { naam: 'Van links', pos: st.links, doel: st.midden },
+    { naam: 'Binnenaanzicht', pos: st.binnen, doel: st.binnenDoel, binnen: true }
+  ];
+  renderer.setSize(B, H, false);
+  const uit = lijst.map(a => {
+    cam.fov = a.binnen ? HOEK_BINNEN : HOEK_BUITEN; cam.updateProjectionMatrix();
+    cam.position.copy(a.pos); cam.lookAt(a.doel);
+    binnenModus(sc, !!a.binnen);
+    renderer.render(sc.scene, cam);
+    return { naam: a.naam, url: renderer.domElement.toDataURL('image/jpeg', 0.8) };
+  });
+  binnenModus(sc, false);
+  renderer.setSize(w, h, false);
+  return uit;
+}
+
+const naamVan = veld => document.querySelector('[data-veld=' + veld + '] .gekozen').textContent.trim().toLowerCase();
+function toonKluis(aan) {
+  const kluis = $('#kluis');
+  document.querySelector('.app').classList.toggle('op-slot', aan);
+  if (!aan) { kluis.hidden = true; return; }
+  $('#kluis-sub').textContent = (keuze.breedte / 100).toLocaleString('nl-NL', { minimumFractionDigits: 2 }) + ' m breed · kozijnen ' + naamVan('kozijn') + ' · zijkant ' + naamVan('zijkant');
+  $('#kluis-grid').innerHTML = aanzichten().map(a =>
+    '<figure class="slot"><img src="' + a.url + '" alt="' + a.naam + '"><span class="slot-ikoon">' + SLOT + '</span><figcaption class="slot-naam">' + a.naam + '</figcaption></figure>').join('');
+  kluis.classList.remove('open');
+  kluis.hidden = false;
+}
+function openKluis() {
+  const kluis = $('#kluis');
+  if (kluis.hidden) return;
+  $('#kluis-badge').textContent = 'Ontgrendeld';
+  $('#kluis-titel').textContent = 'Je 3D-ontwerp';
+  setTimeout(() => kluis.classList.add('open'), 150);
+}
+
 /* ---------- stappen ---------- */
 let stap = 1;
 const volgende = $('#volgende'), terug = $('#terug');
@@ -152,6 +197,7 @@ function toonStap(n) {
   terug.hidden = n === 1;
   volgende.textContent = n === STAPPEN ? 'Stuur mijn 3D-ontwerp' : 'Volgende';
   $('#intro').hidden = n === STAPPEN || (n > 1 && window.matchMedia('(max-width:860px)').matches);
+  toonKluis(n === STAPPEN);
   meld('ontwerp_stap', { stap: n });
   if (n === STAPPEN) setTimeout(() => document.querySelector('[name=voornaam]').focus({ preventScroll: true }), 250);
 }
@@ -166,8 +212,6 @@ function toonBreedte() {
   const m = (keuze.breedte / 100).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m';
   $('#breedte-uit').textContent = m;
   $('#beeld-label').textContent = m + ' breed';
-  const n = aantalRamen();
-  $('#breedte-ramen').textContent = n + ' ramen, de buitenste twee kunnen open';
 }
 breedte.addEventListener('input', () => { toonBreedte(); bouwStraks(); });
 breedte.addEventListener('change', () => meld('ontwerp_breedte', { breedte_cm: keuze.breedte }));
@@ -255,6 +299,7 @@ async function verstuur() {
   $('#intro').hidden = true;
   $('#bedankt-mail').textContent = gegevens.email;
   $('#bedankt').hidden = false;
+  openKluis();
 }
 
 form.addEventListener('submit', e => { e.preventDefault(); verstuur(); });

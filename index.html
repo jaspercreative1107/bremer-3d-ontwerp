@@ -22,6 +22,14 @@
     <div id="doek" class="doek"></div>
     <p class="draai-tip" id="draai-tip">Sleep om je dakkapel rond te draaien</p>
     <div class="beeld-label" id="beeld-label">3,50 m breed</div>
+    <div class="kluis" id="kluis" hidden>
+      <div class="kluis-kop">
+        <span class="kluis-badge" id="kluis-badge">Klaar</span>
+        <h2 id="kluis-titel">Je 3D-ontwerp is klaar!</h2>
+        <p id="kluis-sub"></p>
+      </div>
+      <div class="kluis-grid" id="kluis-grid"></div>
+    </div>
   </section>
 
   <section class="paneel">
@@ -44,7 +52,6 @@
           <output id="breedte-uit" for="breedte">3,50 m</output>
           <input type="range" id="breedte" name="breedte" min="200" max="600" step="10" value="350" aria-label="Breedte in centimeters">
           <div class="breedte-schaal"><span>2 m</span><span>4 m</span><span>6 m</span></div>
-          <p class="breedte-ramen" id="breedte-ramen">4 ramen, de buitenste twee kunnen open</p>
         </div>
         <p class="hulp">Weet je het niet precies? Kies wat ongeveer klopt. We meten later gratis bij je in.</p>
       </fieldset>
@@ -85,8 +92,8 @@
 
       <!-- 5 · gegevens -->
       <fieldset class="stap" data-stap="5">
-        <legend>Je ontwerp staat klaar. Waar mogen we het naartoe sturen?</legend>
-        <p class="hulp hulp-boven">Je krijgt je 3D-ontwerp binnen 3 minuten in je mail, met een prijsindicatie.</p>
+        <legend>Waar mogen we het ontwerp naartoe sturen?</legend>
+        <p class="hulp hulp-boven">Je krijgt alle aanzichten binnen 3 minuten in je mail, met een prijsindicatie.</p>
         <label class="veld"><span>Voornaam</span>
           <input name="voornaam" autocomplete="given-name" required></label>
         <label class="veld"><span>E-mailadres</span>

@@ -631,4 +631,4 @@ function binnenCamera(m) {
 }
 
 
-export { THREE, OrbitControls, bouwScene, ruimOp, maakRenderer, standen, lucht, HOEK_BUITEN };
+export { THREE, OrbitControls, bouwScene, ruimOp, maakRenderer, standen, lucht, binnenModus, HOEK_BUITEN, HOEK_BINNEN };
