@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ontwerp je dakkapel in 3D · Bremer Dakkapellen</title>
+<meta name="description" content="Kies de breedte en de kleuren van je dakkapel. Binnen 3 minuten heb je je 3D-ontwerp en een prijsindicatie in je mail.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/ontwerp.css">
+<script src="js/ral.js"></script>
+<script src="js/config.js"></script>
+</head>
+<body>
+
+<header class="kop">
+  <img src="img/bremer-logo-licht.svg" alt="Bremer Dakkapellen" class="logo">
+  <span class="kop-tag">Gratis en vrijblijvend</span>
+</header>
+
+<main class="app">
+  <section class="beeld" aria-label="3D-ontwerp van je dakkapel">
+    <div id="doek" class="doek"></div>
+    <p class="draai-tip" id="draai-tip">Sleep om je dakkapel rond te draaien</p>
+    <div class="beeld-label" id="beeld-label">3,50 m breed</div>
+  </section>
+
+  <section class="paneel">
+    <div class="intro" id="intro">
+      <h1>Ontwerp je dakkapel in 3D</h1>
+      <p>Kies de breedte en de kleuren. Binnen 3 minuten heb je je 3D-ontwerp en een prijsindicatie in je mail.</p>
+    </div>
+
+    <div class="voortgang" id="voortgang" aria-hidden="true">
+      <span class="voortgang-tekst" id="voortgang-tekst">Stap 1 van 5</span>
+      <span class="voortgang-balk"><span id="voortgang-vul"></span></span>
+    </div>
+
+    <form id="funnel" novalidate>
+
+      <!-- 1 · breedte -->
+      <fieldset class="stap actief" data-stap="1">
+        <legend>Hoe breed wordt je dakkapel?</legend>
+        <div class="breedte">
+          <output id="breedte-uit" for="breedte">3,50 m</output>
+          <input type="range" id="breedte" name="breedte" min="200" max="600" step="10" value="350" aria-label="Breedte in centimeters">
+          <div class="breedte-schaal"><span>2 m</span><span>4 m</span><span>6 m</span></div>
+          <p class="breedte-ramen" id="breedte-ramen">4 ramen, de buitenste twee kunnen open</p>
+        </div>
+        <p class="hulp">Weet je het niet precies? Kies wat ongeveer klopt. We meten later gratis bij je in.</p>
+      </fieldset>
+
+      <!-- 2 · kozijnen -->
+      <fieldset class="stap" data-stap="2">
+        <legend>Welke kleur krijgen de kozijnen?</legend>
+        <div class="tegels" data-veld="kozijn">
+          <button type="button" class="tegel gekozen" data-waarde="RAL 9010"><i style="background:#F4F2EA"></i>Wit</button>
+          <button type="button" class="tegel" data-waarde="RAL 9001"><i style="background:#EFEBDC"></i>Crèmewit</button>
+          <button type="button" class="tegel" data-waarde="RAL 7016"><i style="background:#383E42"></i>Antraciet</button>
+          <button type="button" class="tegel" data-waarde="RAL 9005"><i style="background:#0E0E10"></i>Zwart</button>
+        </div>
+      </fieldset>
+
+      <!-- 3 · zijkanten -->
+      <fieldset class="stap" data-stap="3">
+        <legend>En de zijkanten en de rand bovenop?</legend>
+        <div class="tegels" data-veld="zijkant">
+          <button type="button" class="tegel gekozen" data-waarde="RAL 7016"><i style="background:#383E42"></i>Antraciet</button>
+          <button type="button" class="tegel" data-waarde="RAL 9010"><i style="background:#F4F2EA"></i>Wit</button>
+          <button type="button" class="tegel" data-waarde="RAL 9005"><i style="background:#0E0E10"></i>Zwart</button>
+          <button type="button" class="tegel" data-waarde="RAL 7039"><i style="background:#6B695F"></i>Kwartsgrijs</button>
+        </div>
+      </fieldset>
+
+      <!-- 4 · dakpannen -->
+      <fieldset class="stap" data-stap="4">
+        <legend>Welke kleur dakpannen heb je nu?</legend>
+        <div class="tegels" data-veld="pannen">
+          <button type="button" class="tegel gekozen" data-waarde="antraciet"><i style="background:#41464a"></i>Antraciet</button>
+          <button type="button" class="tegel" data-waarde="zwart"><i style="background:#26292b"></i>Zwart</button>
+          <button type="button" class="tegel" data-waarde="rood"><i style="background:#96442e"></i>Rood</button>
+          <button type="button" class="tegel" data-waarde="bruin"><i style="background:#5e4233"></i>Bruin</button>
+        </div>
+        <p class="hulp">Dan lijkt het ontwerp op je eigen dak.</p>
+      </fieldset>
+
+      <!-- 5 · gegevens -->
+      <fieldset class="stap" data-stap="5">
+        <legend>Je ontwerp staat klaar. Waar mogen we het naartoe sturen?</legend>
+        <p class="hulp hulp-boven">Je krijgt je 3D-ontwerp binnen 3 minuten in je mail, met een prijsindicatie.</p>
+        <label class="veld"><span>Voornaam</span>
+          <input name="voornaam" autocomplete="given-name" required></label>
+        <label class="veld"><span>E-mailadres</span>
+          <input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+        <label class="veld"><span>Telefoonnummer</span>
+          <input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="veld"><span>Postcode <em>voor de prijsindicatie</em></span>
+          <input name="postcode" autocomplete="postal-code" maxlength="7" required></label>
+        <p class="fout" id="fout" role="alert"></p>
+        <p class="klein">We gebruiken je gegevens alleen voor je ontwerp en om contact met je op te nemen over je dakkapel.</p>
+      </fieldset>
+
+      <div class="knoppen" id="knoppen">
+        <button type="button" class="knop-terug" id="terug" hidden>Terug</button>
+        <button type="button" class="knop" id="volgende">Volgende</button>
+      </div>
+    </form>
+
+    <!-- bedankt -->
+    <div class="bedankt" id="bedankt" hidden>
+      <div class="vink" aria-hidden="true">✓</div>
+      <h2>Je 3D-ontwerp is onderweg</h2>
+      <p>Binnen 3 minuten staat het in je mail op <strong id="bedankt-mail"></strong>, met een prijsindicatie. Zie je niets? Kijk dan even in je spam.</p>
+      <p>Wil je het precies weten? We komen gratis bij je langs om in te meten.</p>
+    </div>
+
+    <ul class="vertrouwen">
+      <li>Familiebedrijf uit Hollandscheveld</li>
+      <li>Dakkapel geplaatst in 1 dag</li>
+      <li>Gratis inmeten aan huis</li>
+    </ul>
+  </section>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
